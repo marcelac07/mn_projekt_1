@@ -1,4 +1,4 @@
-function y = weierstarss(x,k,w)
+function y = weierstarss(x,k,a)
 %WEIERSTRASS
 %dla danego
 %wektora przybliżeń początkowych pierwsiastków wielomianu wyznacza ciag
@@ -7,7 +7,7 @@ function y = weierstarss(x,k,w)
 %   x - wektor pionowy [x1, x2, ... , xn], gdzie xi to początkowe
 %   przybliżenie i-tego pierwsiastka wielomianu
 %   k - liczba wykonanych iteracji
-%   w (@w) - wielomian, ktorego pierwiastkow szukamy
+%   a - wektor wspolczynnikow [a0, a1, ..., an]
 %WY:
 %   y - wektor pionowy [y1, y2, ... , yn], gdzie yi to k-te przyblizenie
 %   i-tego pierwiastka wieomianu
@@ -15,10 +15,25 @@ function y = weierstarss(x,k,w)
 x = x(:);
 n = length(x);
 
+wsp_wiodacy = a(n) * 2^(n-1);
+
 for j = 1:k
+    T_prev2 = ones(size(x));
+    T_prev1 = x;
+
+    w_val = a(1) * T_prev2 + a(2) * T_prev1;
+
+    for m = 2:n
+        T_p = 2* x .* T_prev1 - T_prev2;
+        w_val = w_val + a(m+1) * T_p;
+
+        T_prev2 = T_prev1
+        T_prev1 = T_p;
+    end
+   
    M = x - x.'
    M(1:n+1:n^2) = 1;
-   x = x - w(x) ./ prod(M, 2);
+   x = x - (w_val/wsp_wiodacy) ./ prod(M, 2);
 
 end
 y = x
