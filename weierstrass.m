@@ -27,11 +27,11 @@ for j = 1:k
         T_p = 2* x .* T_prev1 - T_prev2;
         w_val = w_val + a(m+1) * T_p;
 
-        T_prev2 = T_prev1
+        T_prev2 = T_prev1;
         T_prev1 = T_p;
     end
    
-   M = x - x.'
+   M = x - x.';
    M(1:n+1:n^2) = 1;
    x = x - (w_val/wsp_wiodacy) ./ prod(M, 2);
 
