@@ -15,7 +15,7 @@ function y = weierstarss(x,k,a)
 x = x(:);
 n = length(x);
 
-wsp_wiodacy = a(n) * 2^(n-1);
+wsp_wiodacy = a(n+1) * 2^(n-1);
 
 for j = 1:k
     T_prev2 = ones(size(x));
