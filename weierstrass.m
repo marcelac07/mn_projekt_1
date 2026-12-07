@@ -43,7 +43,7 @@ for j = 1:k_max
     M(1:n+1:n^2) = 1;
     x = x - (w_val/wsp_wiodacy) ./ prod(M, 2);
 
-    % Zapisujemy wynik do odpowiedniej kolumny macierzy y
+
     for idx = 1:length(k)
         if k(idx) == j
             y(:, idx) = x;
