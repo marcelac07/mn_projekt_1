@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-function y = weierstarss(x,k,a)
-=======
 function y = weierstrass(x,k,a)
->>>>>>> 23f1af4 (skrypt testujacy i wektoryzacja par. k)
 %WEIERSTRASS
 %dla danego
 %wektora przybliżeń początkowych pierwsiastków wielomianu wyznacza ciag
