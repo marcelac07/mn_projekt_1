@@ -14,6 +14,8 @@ function y = weierstrass(x,k,a)
 %   i-tego pierwiastka wielomianu
 %Przykladowe wywolanie:
 %   y = weierstrass((0.4 + 0.9i).^(0:3)', 40, [0, 0, 0, 0, 1])
+%Autor: 
+%Marcela Ciborowska
 
 %funkcja odrazu obsluguje k bedace wektorem, co moze zostac wykorzystane przy robieniu GUI (do wykresow)
 x = x(:); %chcemy miec postac kolumnowa x
